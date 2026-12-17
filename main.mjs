@@ -12,6 +12,8 @@ import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 
 const NEEDS_QUOTES = /[",\n\r]/;
 
+// Quote exactly when RFC 4180 requires it here: a comma, a double quote,
+// an LF or a CR. Empty strings and leading/trailing spaces stay bare.
 function esc(s) {
   return NEEDS_QUOTES.test(s) ? '"' + s.replaceAll('"', '""') + '"' : s;
 }
